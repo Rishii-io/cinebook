@@ -128,6 +128,28 @@ function closeTrailer() {
     }
 }
 
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeTrailer(); });
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+        closeTrailer();
+        // Also close dropdown on Escape
+        document.querySelectorAll('.nav-dropdown.open').forEach(d => d.classList.remove('open'));
+    }
+});
+
+// ===== Click-based Dropdown =====
+function toggleDropdown(e) {
+    e.stopPropagation();
+    const dropdown = e.currentTarget.closest('.nav-dropdown');
+    dropdown.classList.toggle('open');
+}
+
+// Close dropdown when clicking outside
+document.addEventListener('click', function (e) {
+    document.querySelectorAll('.nav-dropdown.open').forEach(dropdown => {
+        if (!dropdown.contains(e.target)) {
+            dropdown.classList.remove('open');
+        }
+    });
+});
 
 console.log('🎬 CineBook loaded');

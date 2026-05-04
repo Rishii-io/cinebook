@@ -12,9 +12,11 @@ import java.sql.*;
 @WebServlet(name = "AdminShowServlet", urlPatterns = {"/admin/shows", "/admin/show-form", "/admin/show-delete"})
 public class AdminShowServlet extends HttpServlet {
     private ShowDAO showDAO; private MovieDAO movieDAO; private TheatreDAO theatreDAO;
+    private SeatDAO seatDAO;
     @Override public void init() {
         DAOFactory f = DAOFactory.getInstance();
         showDAO = f.getShowDAO(); movieDAO = f.getMovieDAO(); theatreDAO = f.getTheatreDAO();
+        seatDAO = f.getSeatDAO();
     }
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
@@ -47,6 +49,8 @@ public class AdminShowServlet extends HttpServlet {
             s.setShowId(Integer.parseInt(id)); s.setActive(true); showDAO.update(s);
         } else {
             showDAO.insert(s);
+            // Auto-generate seats for the new show (rows A-J, 12 per row = 120 seats)
+            seatDAO.generateSeatsForShow(s.getShowId(), s.getBasePrice());
         }
         res.sendRedirect(req.getContextPath() + "/admin/shows?msg=saved");
     }

@@ -44,6 +44,11 @@ public class BookingServlet extends HttpServlet {
                 int showId = Integer.parseInt(req.getParameter("showId"));
                 Show show = showDAO.findById(showId);
                 List<Seat> seats = seatDAO.findByShow(showId);
+                // Auto-generate seats if none exist for this show
+                if (seats.isEmpty() && show != null) {
+                    seatDAO.generateSeatsForShow(showId, show.getBasePrice());
+                    seats = seatDAO.findByShow(showId);
+                }
                 // Group seats by row using Stream API
                 // Reverse order: Regular rows at top (near screen), VIP rows at bottom (far from screen)
                 Map<String, List<Seat>> seatsByRow = seats.stream()

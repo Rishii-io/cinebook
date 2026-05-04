@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineBook — Movie Ticket Booking System</title>
+    <meta name="description" content="CineBook is a full-stack movie ticket booking system built with Java Servlets, JSP, MySQL, and modern web technologies.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Floating particles background -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo"><i class="fas fa-film"></i><span>CineBook</span></a>
+            <div class="nav-links">
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#screenshots" class="nav-link">Screenshots</a>
+                <a href="#tech" class="nav-link">Tech Stack</a>
+                <a href="#architecture" class="nav-link">Architecture</a>
+                <a href="#setup" class="nav-link">Setup</a>
+                <a href="https://github.com/Rishii-io/cinebook" target="_blank" class="btn btn-outline btn-sm">
+                    <i class="fab fa-github"></i> GitHub
+                </a>
+            </div>
+            <button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="hero-badge animate-on-scroll">🎬 Java Full-Stack Project</div>
+            <h1 class="hero-title animate-on-scroll">
+                <span class="gradient-text">CineBook</span><br>
+                Movie Ticket Booking System
+            </h1>
+            <p class="hero-desc animate-on-scroll">
+                A comprehensive, full-stack web application for browsing movies, selecting seats, 
+                and booking tickets — built with Java Servlets, JSP, JSTL, MySQL, and a modern responsive UI.
+            </p>
+            <div class="hero-actions animate-on-scroll">
+                <a href="https://github.com/Rishii-io/cinebook" target="_blank" class="btn btn-primary btn-lg">
+                    <i class="fab fa-github"></i> View on GitHub
+                </a>
+                <a href="#screenshots" class="btn btn-glass btn-lg">
+                    <i class="fas fa-images"></i> View Demo
+                </a>
+            </div>
+            <div class="hero-stats animate-on-scroll">
+                <div class="stat"><span class="stat-num">20+</span><span class="stat-label">JSP Pages</span></div>
+                <div class="stat"><span class="stat-num">15+</span><span class="stat-label">Servlets</span></div>
+                <div class="stat"><span class="stat-num">12+</span><span class="stat-label">DB Tables</span></div>
+                <div class="stat"><span class="stat-num">5+</span><span class="stat-label">Design Patterns</span></div>
+            </div>
+        </div>
+        <div class="hero-mockup animate-on-scroll">
+            <div class="mockup-frame">
+                <div class="mockup-header"><span></span><span></span><span></span></div>
+                <img src="assets/home-hero.png" alt="CineBook Home Page" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <!-- Aim / About -->
+    <section class="section" id="aim">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag">About</span>
+                <h2 class="section-title">Project Aim</h2>
+                <p class="section-desc">
+                    CineBook aims to deliver a seamless, end-to-end movie ticket booking experience 
+                    through a web application that demonstrates advanced Java web development concepts.
+                </p>
+            </div>
+            <div class="aim-grid">
+                <div class="aim-card glass-card animate-on-scroll">
+                    <div class="aim-icon">🎯</div>
+                    <h3>Objective</h3>
+                    <p>Build a production-ready movie booking platform demonstrating MVC architecture, design patterns, and full CRUD operations with role-based access control.</p>
+                </div>
+                <div class="aim-card glass-card animate-on-scroll">
+                    <div class="aim-icon">🎓</div>
+                    <h3>Academic Goal</h3>
+                    <p>Showcase proficiency in Java Servlets, JSP, JSTL, JDBC, Stream API, and enterprise-level patterns like Singleton, Factory, and DAO for a 4th semester Java course.</p>
+                </div>
+                <div class="aim-card glass-card animate-on-scroll">
+                    <div class="aim-icon">💡</div>
+                    <h3>Innovation</h3>
+                    <p>Implement modern UI/UX with dark/light themes, responsive design, real-time seat selection, QR code tickets, coupon system, and an intuitive admin dashboard.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section section-alt" id="features">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag">Features</span>
+                <h2 class="section-title">What CineBook Offers</h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card glass-card animate-on-scroll">
+                    <div class="feature-icon"><i class="fas fa-film"></i></div>
+                    <h3>Movie Browsing</h3>
+                    <p>Browse movies with filters by genre, language, rating. Search with real-time results and view detailed movie info with trailers.</p>
+                </div>
+                <div class="feature-card glass-card animate-on-scroll">
+                    <div class="feature-icon"><i class="fas fa-couch"></i></div>
+                    <h3>Interactive Seat Selection</h3>
+                    <p>Visual seat map with VIP, Premium & Regular categories. Click-to-select with live pricing and availability updates.</p>
+                </div>
+                <div class="feature-card glass-card animate-on-scroll">
+                    <div class="feature-icon"><i class="fas fa-ticket-alt"></i></div>
+                    <h3>Booking & Payment</h3>
+                    <p>Complete booking flow with multiple payment methods, coupon discounts, booking confirmation with QR code generation.</p>
+                </div>
+                <div class="feature-card glass-card animate-on-scroll">
+                    <div class="feature-icon"><i class="fas fa-user-shield"></i></div>
+                    <h3>Authentication & Security</h3>
+                    <p>User registration with OTP verification, JWT-based session persistence, password hashing with salt, and role-based access.</p>
+                </div>
+                <div class="feature-card glass-card animate-on-scroll">
+                    <div class="feature-icon"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3>Admin Dashboard</h3>
+                    <p>Full admin panel to manage movies, shows, theatres, users, bookings, coupons, and reviews with stats overview.</p>
+                </div>
+                <div class="feature-card glass-card animate-on-scroll">
+                    <div class="feature-icon"><i class="fas fa-palette"></i></div>
+                    <h3>Modern UI/UX</h3>
+                    <p>Dark/light theme toggle, responsive design, glassmorphism cards, smooth animations, and premium visual aesthetics.</p>
+                </div>
+                <div class="feature-card glass-card animate-on-scroll">
+                    <div class="feature-icon"><i class="fas fa-heart"></i></div>
+                    <h3>Wishlist & Reviews</h3>
+                    <p>Save favorite movies, write star-based reviews, view ratings and user feedback on every movie.</p>
+                </div>
+                <div class="feature-card glass-card animate-on-scroll">
+                    <div class="feature-icon"><i class="fas fa-bell"></i></div>
+                    <h3>Notifications</h3>
+                    <p>Real-time notifications for bookings, offers, and system alerts. Stay updated on your movie journey.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Screenshots -->
+    <section class="section" id="screenshots">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag">Gallery</span>
+                <h2 class="section-title">Screenshots</h2>
+                <p class="section-desc">Explore the CineBook interface across different pages and features.</p>
+            </div>
+            <div class="screenshot-tabs animate-on-scroll">
+                <button class="tab-btn active" data-tab="0">Home</button>
+                <button class="tab-btn" data-tab="1">Movies</button>
+                <button class="tab-btn" data-tab="2">Movie Detail</button>
+                <button class="tab-btn" data-tab="3">Login</button>
+                <button class="tab-btn" data-tab="4">Register</button>
+            </div>
+            <div class="screenshot-viewer animate-on-scroll">
+                <div class="screenshot-frame">
+                    <div class="screenshot-bar"><span></span><span></span><span></span></div>
+                    <div class="screenshot-slides">
+                        <img src="assets/home-hero.png" alt="Home Page" class="screenshot-img active" data-index="0">
+                        <img src="assets/movies-page.png" alt="Movies Page" class="screenshot-img" data-index="1">
+                        <img src="assets/movie-detail.png" alt="Movie Detail" class="screenshot-img" data-index="2">
+                        <img src="assets/login-page.png" alt="Login Page" class="screenshot-img" data-index="3">
+                        <img src="assets/register-page.png" alt="Register Page" class="screenshot-img" data-index="4">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Demo Recording -->
+            <div class="demo-section animate-on-scroll">
+                <h3><i class="fas fa-play-circle"></i> Live Demo Recording</h3>
+                <div class="demo-frame">
+                    <div class="screenshot-bar"><span></span><span></span><span></span></div>
+                    <img src="assets/demo-recording.webp" alt="CineBook Demo Recording" class="demo-video" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack -->
+    <section class="section section-alt" id="tech">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag">Technology</span>
+                <h2 class="section-title">Tech Stack</h2>
+            </div>
+            <div class="tech-grid">
+                <div class="tech-card glass-card animate-on-scroll">
+                    <div class="tech-icon" style="color: #f89820;"><i class="fab fa-java"></i></div>
+                    <h4>Java 11</h4>
+                    <p>Core language with Servlets & Stream API</p>
+                </div>
+                <div class="tech-card glass-card animate-on-scroll">
+                    <div class="tech-icon" style="color: #e76f00;"><i class="fas fa-server"></i></div>
+                    <h4>Jakarta EE</h4>
+                    <p>Servlets 6.0, JSP 3.1, JSTL 3.0</p>
+                </div>
+                <div class="tech-card glass-card animate-on-scroll">
+                    <div class="tech-icon" style="color: #f29111;"><i class="fas fa-database"></i></div>
+                    <h4>MySQL</h4>
+                    <p>Relational database with 12+ tables</p>
+                </div>
+                <div class="tech-card glass-card animate-on-scroll">
+                    <div class="tech-icon" style="color: #d84315;"><i class="fas fa-cat"></i></div>
+                    <h4>Apache Tomcat 10+</h4>
+                    <p>Servlet container for deployment</p>
+                </div>
+                <div class="tech-card glass-card animate-on-scroll">
+                    <div class="tech-icon" style="color: #e44d26;"><i class="fab fa-html5"></i></div>
+                    <h4>HTML5 / CSS3</h4>
+                    <p>Semantic markup & modern styling</p>
+                </div>
+                <div class="tech-card glass-card animate-on-scroll">
+                    <div class="tech-icon" style="color: #f0db4f;"><i class="fab fa-js"></i></div>
+                    <h4>JavaScript</h4>
+                    <p>Interactive UI & async operations</p>
+                </div>
+                <div class="tech-card glass-card animate-on-scroll">
+                    <div class="tech-icon" style="color: #c6302b;"><i class="fab fa-maven"></i></div>
+                    <h4>Maven</h4>
+                    <p>Build tool & dependency management</p>
+                </div>
+                <div class="tech-card glass-card animate-on-scroll">
+                    <div class="tech-icon" style="color: #764abc;"><i class="fas fa-qrcode"></i></div>
+                    <h4>ZXing</h4>
+                    <p>QR code generation for tickets</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Architecture & Design Patterns -->
+    <section class="section" id="architecture">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag">Design</span>
+                <h2 class="section-title">Architecture & Patterns</h2>
+            </div>
+            <div class="arch-grid">
+                <div class="arch-card glass-card animate-on-scroll">
+                    <div class="arch-header">
+                        <span class="arch-num">01</span>
+                        <h3>MVC Pattern</h3>
+                    </div>
+                    <p>Clear separation — <strong>Model</strong> (POJOs), <strong>View</strong> (JSP/JSTL), <strong>Controller</strong> (Servlets) — ensuring maintainability and testability.</p>
+                </div>
+                <div class="arch-card glass-card animate-on-scroll">
+                    <div class="arch-header">
+                        <span class="arch-num">02</span>
+                        <h3>Singleton Pattern</h3>
+                    </div>
+                    <p>Thread-safe <code>DBConnection</code> class ensures a single database connection manager instance across the entire application.</p>
+                </div>
+                <div class="arch-card glass-card animate-on-scroll">
+                    <div class="arch-header">
+                        <span class="arch-num">03</span>
+                        <h3>Factory Pattern</h3>
+                    </div>
+                    <p><code>DAOFactory</code> creates and caches all DAO instances, decoupling object creation from business logic.</p>
+                </div>
+                <div class="arch-card glass-card animate-on-scroll">
+                    <div class="arch-header">
+                        <span class="arch-num">04</span>
+                        <h3>DAO Pattern</h3>
+                    </div>
+                    <p>Data Access Objects abstract database operations behind interfaces — <code>MovieDAO</code>, <code>UserDAO</code>, <code>BookingDAO</code>, etc.</p>
+                </div>
+                <div class="arch-card glass-card animate-on-scroll">
+                    <div class="arch-header">
+                        <span class="arch-num">05</span>
+                        <h3>Filter Chain Pattern</h3>
+                    </div>
+                    <p><code>AuthFilter</code>, <code>AdminAuthFilter</code>, and <code>LoggingFilter</code> form a chain for authentication, authorization, and request logging.</p>
+                </div>
+                <div class="arch-card glass-card animate-on-scroll">
+                    <div class="arch-header">
+                        <span class="arch-num">06</span>
+                        <h3>Stream API</h3>
+                    </div>
+                    <p>Java 8+ Streams used for filtering, sorting, grouping, and transforming movie, show, and seat data collections.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Database Schema -->
+    <section class="section section-alt" id="database">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag">Database</span>
+                <h2 class="section-title">ER Overview</h2>
+            </div>
+            <div class="db-tables animate-on-scroll">
+                <div class="db-table glass-card">
+                    <div class="db-icon"><i class="fas fa-users"></i></div>
+                    <span>Users</span>
+                </div>
+                <div class="db-table glass-card">
+                    <div class="db-icon"><i class="fas fa-film"></i></div>
+                    <span>Movies</span>
+                </div>
+                <div class="db-table glass-card">
+                    <div class="db-icon"><i class="fas fa-calendar"></i></div>
+                    <span>Shows</span>
+                </div>
+                <div class="db-table glass-card">
+                    <div class="db-icon"><i class="fas fa-building"></i></div>
+                    <span>Theatres</span>
+                </div>
+                <div class="db-table glass-card">
+                    <div class="db-icon"><i class="fas fa-couch"></i></div>
+                    <span>Seats</span>
+                </div>
+                <div class="db-table glass-card">
+                    <div class="db-icon"><i class="fas fa-ticket-alt"></i></div>
+                    <span>Bookings</span>
+                </div>
+                <div class="db-table glass-card">
+                    <div class="db-icon"><i class="fas fa-credit-card"></i></div>
+                    <span>Payments</span>
+                </div>
+                <div class="db-table glass-card">
+                    <div class="db-icon"><i class="fas fa-star"></i></div>
+                    <span>Reviews</span>
+                </div>
+                <div class="db-table glass-card">
+                    <div class="db-icon"><i class="fas fa-tags"></i></div>
+                    <span>Coupons</span>
+                </div>
+                <div class="db-table glass-card">
+                    <div class="db-icon"><i class="fas fa-bell"></i></div>
+                    <span>Notifications</span>
+                </div>
+                <div class="db-table glass-card">
+                    <div class="db-icon"><i class="fas fa-layer-group"></i></div>
+                    <span>Categories</span>
+                </div>
+                <div class="db-table glass-card">
+                    <div class="db-icon"><i class="fas fa-user-shield"></i></div>
+                    <span>Admins</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Setup -->
+    <section class="section" id="setup">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag">Get Started</span>
+                <h2 class="section-title">Local Setup</h2>
+            </div>
+            <div class="setup-steps animate-on-scroll">
+                <div class="step glass-card">
+                    <div class="step-num">1</div>
+                    <div class="step-content">
+                        <h4>Prerequisites</h4>
+                        <p>JDK 11+, Apache Tomcat 10+, MySQL 8+, Maven (or NetBeans IDE)</p>
+                    </div>
+                </div>
+                <div class="step glass-card">
+                    <div class="step-num">2</div>
+                    <div class="step-content">
+                        <h4>Clone Repository</h4>
+                        <code>git clone https://github.com/Rishii-io/cinebook.git</code>
+                    </div>
+                </div>
+                <div class="step glass-card">
+                    <div class="step-num">3</div>
+                    <div class="step-content">
+                        <h4>Setup Database</h4>
+                        <p>Run <code>sql/schema.sql</code> then <code>sql/seed.sql</code> in MySQL</p>
+                    </div>
+                </div>
+                <div class="step glass-card">
+                    <div class="step-num">4</div>
+                    <div class="step-content">
+                        <h4>Configure & Run</h4>
+                        <p>Update DB credentials in <code>DBConnection.java</code>, deploy on Tomcat & visit <code>localhost:8080</code></p>
+                    </div>
+                </div>
+            </div>
+            <div class="credentials animate-on-scroll">
+                <div class="cred-card glass-card">
+                    <h4><i class="fas fa-user"></i> Demo User</h4>
+                    <p>Email: <code>rahul@gmail.com</code></p>
+                    <p>Password: <code>user123</code></p>
+                </div>
+                <div class="cred-card glass-card">
+                    <h4><i class="fas fa-user-shield"></i> Admin</h4>
+                    <p>Email: <code>admin@moviebook.com</code></p>
+                    <p>Password: <code>admin123</code></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-film"></i><span>CineBook</span>
+                </div>
+                <p>A 4th Semester Java Project — Movie Ticket Booking System</p>
+                <div class="footer-links">
+                    <a href="https://github.com/Rishii-io/cinebook" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                    <a href="https://github.com/Rishii-io" target="_blank"><i class="fas fa-user"></i> Rishii-io</a>
+                </div>
+                <p class="footer-copy">&copy; 2026 CineBook. Built with ☕ Java & 💜 Passion.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

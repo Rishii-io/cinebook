@@ -10,4 +10,5 @@ public interface SeatDAO {
     boolean releaseSeat(int seatId);
     List<Seat> findByBooking(int bookingId);
     int getAvailableCount(int showId);
+    void generateSeatsForShow(int showId, double basePrice);
 }

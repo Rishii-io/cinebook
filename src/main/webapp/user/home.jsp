@@ -28,8 +28,8 @@
                     <c:when test="${not empty sessionScope.userId}">
                         <a href="${pageContext.request.contextPath}/user/wishlist" class="nav-link"><i class="fas fa-heart"></i></a>
                         <a href="${pageContext.request.contextPath}/user/notifications" class="nav-link"><i class="fas fa-bell"></i></a>
-                        <div class="nav-dropdown">
-                            <button class="nav-user-btn"><i class="fas fa-user-circle"></i> ${sessionScope.userName}</button>
+                        <div class="nav-dropdown" id="userDropdown">
+                            <button class="nav-user-btn" onclick="toggleDropdown(event)"><i class="fas fa-user-circle"></i> ${sessionScope.userName}</button>
                             <div class="dropdown-menu">
                                 <a href="${pageContext.request.contextPath}/user/profile"><i class="fas fa-user"></i> Profile</a>
                                 <a href="${pageContext.request.contextPath}/user/booking-history"><i class="fas fa-ticket-alt"></i> Bookings</a>

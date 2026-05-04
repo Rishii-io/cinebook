@@ -79,4 +79,36 @@ public class SeatDAOImpl implements SeatDAO {
         } catch (SQLException e) { e.printStackTrace(); }
         return 0;
     }
+
+    @Override
+    public void generateSeatsForShow(int showId, double basePrice) {
+        String sql = "INSERT INTO seats (show_id, seat_row, seat_number, seat_type, price, is_booked) VALUES (?,?,?,?,?,FALSE)";
+        try (Connection c = DBConnection.getInstance().getConnection();
+             PreparedStatement ps = c.prepareStatement(sql)) {
+            // Rows A-J, 12 seats per row (same layout as seed data)
+            for (char row = 'A'; row <= 'J'; row++) {
+                String seatType;
+                double price;
+                if (row <= 'B') {
+                    seatType = "VIP";
+                    price = basePrice * 1.5;
+                } else if (row <= 'E') {
+                    seatType = "PREMIUM";
+                    price = basePrice * 1.2;
+                } else {
+                    seatType = "REGULAR";
+                    price = basePrice;
+                }
+                for (int num = 1; num <= 12; num++) {
+                    ps.setInt(1, showId);
+                    ps.setString(2, String.valueOf(row));
+                    ps.setInt(3, num);
+                    ps.setString(4, seatType);
+                    ps.setDouble(5, price);
+                    ps.addBatch();
+                }
+            }
+            ps.executeBatch();
+        } catch (SQLException e) { e.printStackTrace(); }
+    }
 }
